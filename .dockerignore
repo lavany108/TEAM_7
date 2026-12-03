@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.vscode
+target
+data
+outputs
+work
+*.iml
+.DS_Store

@@ -34,3 +34,7 @@ This project is divided by folders so each teammate can work in a cleanly bounde
 ## Configuration
 
 `application.properties` uses an H2 file database for an easy demo. For production, switch to PostgreSQL, set a strong admin password through environment variables, and configure HTTPS and database backups.
+
+## Container deployment
+
+The repository includes a `Dockerfile` for Java 21 hosts. Configure the service to use the repository's Dockerfile and expose the port provided by the host. Set `ADMIN_USERNAME` and a strong `ADMIN_PASSWORD` before the first start. The app writes H2 data under `APP_DATA_DIR`; mount persistent storage at that path if the host uses an ephemeral filesystem. See `docs/DEPLOYMENT.md` for the Render setup notes.
