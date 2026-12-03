@@ -8,6 +8,8 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 RUN mkdir -p /data
 COPY --from=build /workspace/target/angaar-studio-1.0.0.jar /app/app.jar
+COPY start.sh /app/start.sh
+RUN chmod +x /app/start.sh
 ENV APP_DATA_DIR=/data
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["/app/start.sh"]

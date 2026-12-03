@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: angaar-studio
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: angaar-studio-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: angaar-studio-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: angaar-studio-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: angaar-studio-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: angaar-studio-db
+          property: password
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: angaar-studio-db
+    databaseName: angaar_studio
+    user: angaar_admin
+    plan: free
+    region: oregon
